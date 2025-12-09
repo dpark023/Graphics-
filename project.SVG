@@ -1,0 +1,137 @@
+<svg width="2300" height="1400" xmlns="http://www.w3.org/2000/svg">
+<style>
+  text { font-family: system-ui, sans-serif; }
+  .zone { fill:none; stroke:#003E5B; stroke-width:3; rx:18; }
+  .cluster { fill:#e6f9fc; stroke:#003E5B; stroke-width:2; rx:12; }
+  .sys { fill:#ffffff; stroke:#003E5B; stroke-width:2; rx:10; }
+  .sub { fill:#ffffff; stroke:#003E5B; stroke-width:1.4; rx:6; }
+  .sec { fill:none; stroke:#003E5B; stroke-width:2; stroke-dasharray:7 5; rx:25; }
+  .title { font-size:18px; font-weight:bold; fill:#003E5B; }
+  .label { font-size:12px; fill:#003E5B; }
+  .desc { font-size:10px; fill:#003E5B; }
+</style>
+
+<defs>
+  <marker id="arrow" orient="auto" markerWidth="10" markerHeight="10" refX="2" refY="5">
+    <polygon points="0,0 10,5 0,10" fill="#003E5B"/>
+  </marker>
+</defs>
+
+<!-- Background -->
+<rect x="0" y="0" width="2300" height="1400" fill="#A3DBE4"/>
+
+<!-- Caregivers -->
+<text x="180" y="360" class="title">Caregivers</text>
+<line x1="240" y1="380" x2="420" y2="380" stroke="#003E5B" stroke-width="3" marker-end="url(#arrow)"/>
+
+<!-- Presentation -->
+<rect x="350" y="250" width="500" height="270" class="zone"/>
+<text x="600" y="280" class="title" text-anchor="middle">Presentation &amp; Delivery Layer</text>
+
+<rect x="380" y="320" width="440" height="70" class="sys"/>
+<text x="600" y="358" class="title" text-anchor="middle">React Web &amp; Mobile UI</text>
+<text x="600" y="385" class="desc" text-anchor="middle">(JavaScript / React tooling)</text>
+
+<rect x="380" y="400" width="440" height="90" class="sys"/>
+<text x="600" y="438" class="title" text-anchor="middle">Vercel CDN + Offline Cache</text>
+<text x="600" y="468" class="desc" text-anchor="middle">(Static assets + state sync)</text>
+
+<line x1="850" y1="380" x2="1000" y2="380" stroke="#003E5B" stroke-width="3" marker-end="url(#arrow)"/>
+
+<!-- PHI boundary -->
+<rect x="950" y="200" width="750" height="1050" class="sec"/>
+<text x="1325" y="220" class="desc" text-anchor="middle">Compliance Zone — PHI processing, storage, identity</text>
+
+<!-- Backend Layer -->
+<rect x="980" y="260" width="690" height="550" class="zone"/>
+<text x="1325" y="290" class="title" text-anchor="middle">Backend Layer</text>
+<text x="1325" y="315" class="desc" text-anchor="middle">(Java / Spring Boot Runtime)</text>
+
+<!-- Core Services -->
+<rect x="1010" y="330" width="630" height="230" class="cluster"/>
+<text x="1325" y="365" class="title" text-anchor="middle">Core Service Modules</text>
+
+<rect x="1030" y="400" width="270" height="45" class="sub"/>
+<text x="1170" y="425" class="label" text-anchor="middle">API Gateway / Routing</text>
+
+<rect x="1350" y="400" width="270" height="45" class="sub"/>
+<text x="1485" y="425" class="label" text-anchor="middle">Validation &amp; Guard Layer</text>
+
+<rect x="1030" y="455" width="270" height="45" class="sub"/>
+<text x="1170" y="480" class="label" text-anchor="middle">Patient State Engine</text>
+
+<rect x="1350" y="455" width="270" height="45" class="sub"/>
+<text x="1485" y="480" class="label" text-anchor="middle">Scheduling Logic</text>
+
+<rect x="1030" y="510" width="270" height="45" class="sub"/>
+<text x="1170" y="535" class="label" text-anchor="middle">Medication Logic</text>
+
+<rect x="1350" y="510" width="270" height="45" class="sub"/>
+<text x="1485" y="535" class="label" text-anchor="middle">Insight &amp; Reporting Engine</text>
+
+<!-- Identity -->
+<rect x="1120" y="600" width="360" height="120" class="sys"/>
+<text x="1300" y="640" class="title" text-anchor="middle">Identity &amp; Secrets Management</text>
+<text x="1300" y="666" class="label" text-anchor="middle">Azure AD B2C / Key Vault</text>
+<text x="1300" y="688" class="desc" text-anchor="middle">(RBAC, tokens, encryption keys)</text>
+
+<!-- Correct Straight Arrow -->
+<line x1="1325" y1="810" x2="1325" y2="960" stroke="#003E5B" stroke-width="3" marker-end="url(#arrow)"/>
+
+<!-- Data Layer -->
+<rect x="1000" y="960" width="650" height="290" class="zone"/>
+<text x="1325" y="990" class="title" text-anchor="middle">Data &amp; State Layer</text>
+
+<rect x="1030" y="1030" width="300" height="120" class="sys"/>
+<text x="1180" y="1070" class="title" text-anchor="middle">PostgreSQL</text>
+<text x="1180" y="1095" class="label" text-anchor="middle">System Records</text>
+
+<rect x="1370" y="1030" width="250" height="120" class="sys"/>
+<text x="1495" y="1070" class="title" text-anchor="middle">Redis</text>
+<text x="1495" y="1095" class="label" text-anchor="middle">Queue / Session Cache</text>
+
+<!-- External services -->
+<rect x="1700" y="330" width="450" height="700" class="zone"/>
+<text x="1925" y="360" class="title" text-anchor="middle">External Integrations</text>
+
+<rect x="1730" y="400" width="390" height="120" class="sys"/>
+<text x="1925" y="440" class="title" text-anchor="middle">Azure Blob / S3 Storage</text>
+<text x="1925" y="470" class="desc" text-anchor="middle">(Document retention &amp; export)</text>
+
+<rect x="1730" y="560" width="390" height="120" class="sys"/>
+<text x="1925" y="600" class="title" text-anchor="middle">Stripe Billing</text>
+<text x="1925" y="630" class="desc" text-anchor="middle">(Subscriptions &amp; webhooks)</text>
+
+<rect x="1730" y="720" width="390" height="120" class="sys"/>
+<text x="1925" y="760" class="title" text-anchor="middle">Azure Q&amp;A Assist</text>
+<text x="1925" y="790" class="desc" text-anchor="middle">(Non-medical caregiver guidance)</text>
+
+<!-- External arrows -->
+<line x1="1640" y1="445" x2="1730" y2="460" stroke="#003E5B" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="1640" y1="505" x2="1730" y2="620" stroke="#003E5B" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="1640" y1="565" x2="1730" y2="740" stroke="#003E5B" stroke-width="2" marker-end="url(#arrow)"/>
+
+<!-- CI/CD Layer -->
+<rect x="350" y="600" width="500" height="550" class="zone"/>
+<text x="600" y="630" class="title" text-anchor="middle">CI/CD &amp; Runtime</text>
+
+<rect x="380" y="680" width="440" height="90" class="sys"/>
+<text x="600" y="715" class="title" text-anchor="middle">GitHub Repository</text>
+<text x="600" y="745" class="desc" text-anchor="middle">(Code + IaC configs)</text>
+
+<rect x="380" y="790" width="440" height="90" class="sys"/>
+<text x="600" y="825" class="title" text-anchor="middle">GitHub Actions</text>
+<text x="600" y="855" class="desc" text-anchor="middle">(Build + test + deploy automation)</text>
+
+<rect x="380" y="900" width="440" height="90" class="sys"/>
+<text x="600" y="935" class="title" text-anchor="middle">Container Registry</text>
+<text x="600" y="965" class="desc" text-anchor="middle">(Versioned runtime artifacts)</text>
+
+<rect x="380" y="1010" width="440" height="90" class="sys"/>
+<text x="600" y="1045" class="title" text-anchor="middle">Render Runtime Deployment</text>
+<text x="600" y="1075" class="desc" text-anchor="middle">(Hosting &amp; full monitoring)</text>
+
+<path d="M820 1030 C920 900,1000 600,1000 500"
+      stroke="#003E5B" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+</svg>
